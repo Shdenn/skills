@@ -1,6 +1,6 @@
 # nvidia-nvflare Plugin
 
-> **Evaluation: PASS · Partial coverage** · Best evaluated agent: **Codex, 80.66/100**.
+> **Evaluation: PASS · Partial coverage** · Best evaluated agent: **Codex, 80.96/100**.
 >
 > **Static validation: Incomplete coverage**.
 
@@ -43,7 +43,7 @@ versions have not been evaluated.
 
 | Channel | Location | Version / release information |
 | --- | --- | --- |
-| GitHub source | [NVIDIA/NVFlare](https://github.com/NVIDIA/NVFlare) | Plugin manifest version 1.0.0; plugin release date not declared |
+| GitHub source | [NVIDIA/NVFlare](https://github.com/NVIDIA/NVFlare) | Plugin manifest version 1.0.3; plugin release date not declared |
 | Documentation | [NVIDIA FLARE](https://nvidia.github.io/NVFlare/) | Framework documentation |
 
 The plugin version is independent of the NVFlare Python package version.
@@ -164,20 +164,20 @@ private datasets, credentials or sensitive traces in the distributable package.
 
 | Agent | With-plugin quality score | Score coverage |
 | --- | --- | --- |
-| Claude Code | **77.94/100** | Partial |
-| **Codex** | **80.66/100** | **Partial** |
+| Claude Code | **79.17/100** | Partial |
+| **Codex** | **80.96/100** | **Partial** |
 
 The recorded evaluation-quality verdict is **PASS**. Codex is the highest-scoring
-agent and meets the retained passing-agent score requirement. Its matched-baseline
-lift is **+37.27 points**; Claude Code's is **+6.63 points**.
-The saved cross-agent aggregate is **77.94/100**, distinct from Codex's individual
-score. All scores follow the unchanged retained assessment.
+agent and meets the retained passing-agent score requirement. The overall matched-baseline
+lift is **+14.87 points**, from Claude Code; Codex's lift is **+0.47 points**.
+The saved cross-agent aggregate is **79.17/100**, distinct from Codex's individual
+score. These scores follow the retained full 1.0.3 assessment.
 
 The export contains **20 task slots**: five cases, two agents, and with-plugin
-and baseline variants. **17 executions completed; 12 slots were fully graded.**
+and baseline variants. **18 executions completed.**
 Evaluation covers bundled skills; native plugin loading was outside its scope.
-Efficiency decreased on matched tasks by **10.11 points on Claude Code** and
-**10.42 points on Codex**. See [BENCHMARK.md](BENCHMARK.md) for dimension scores,
+Efficiency decreased on matched tasks by **6.92 points on Claude Code** and
+**11.56 points on Codex**. See [BENCHMARK.md](BENCHMARK.md) for dimension scores,
 paired comparisons and coverage.
 
 ### Static validation
@@ -185,9 +185,9 @@ paired comparisons and coverage.
 | Check | Result |
 | --- | --- |
 | Analysis coverage | **Incomplete coverage** |
-| Native analysed files | 178 in the retained scan snapshot |
-| Total recorded findings | 762 raw / 531 unique |
-| Validation warnings | 201 |
+| Native analysed files | 169 in the retained scan snapshot |
+| Total recorded findings | 730 raw / 498 unique |
+| Validation warnings | 199 |
 | Bandit, Gitleaks and Semgrep | Completed |
 | Scanner suppressions applied | None |
 
@@ -205,9 +205,9 @@ separate checks; this card does not grant publication approval.
 
 | Item | Value |
 | --- | --- |
-| Plugin manifest version | 1.0.0 |
+| Plugin manifest version | 1.0.3 |
 | Evaluation tools | NeMo Gym 0.7.0; Claude Code and Codex |
-| Validation tools | CLI 1.3.1435; Plugin Verifier 0.1.10 |
+| Validation tools | NVCARPS CLI; Plugin Verifier 0.1.11 |
 | Whole-plugin signature filename | `plugin.oms.sig` |
 | Content digests | Recorded in the signed resource inventory in `plugin.oms.sig` |
 | Signing profile | External |

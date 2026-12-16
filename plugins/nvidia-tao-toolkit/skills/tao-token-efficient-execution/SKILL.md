@@ -1,7 +1,7 @@
 ---
 name: tao-token-efficient-execution
 description: Token-efficient execution kit for repeated TAO agentic workflows. Compiles a skill into stage cards once (with a strong model), then executes them forever in fresh, small headless sessions coordinated by a bash driver — measured 74-91% token reduction and 4-5x lower peak context vs one long conversation. Use when a TAO workflow will be run repeatedly, when token cost matters, when the target model has a small context window, or on trigger phrases like "token efficient", "reduce token cost", "card pack", "stage cards", "run this workflow on a small model", "compile this skill into cards".
-license: Apache-2.0
+license: Apache-2.0 AND CC-BY-4.0
 compatibility: Requires bash, jq, Python 3.10+, and a headless agent harness with tool interception (see adapters/ for supported versions). The shipped card packs additionally need the Pi harness (their drivers call `pi`), docker, and the prerequisites of their application skill.
 metadata:
   author: NVIDIA Corporation
@@ -59,7 +59,7 @@ the driver or a helper script.
 ## Quick start — run a shipped card pack
 
 ```bash
-# plugin installs export TAO_SKILL_BANK_PATH automatically; standalone users set it first:
+# No host exports TAO_SKILL_BANK_PATH. Set it first to the nvidia-tao-toolkit plugin folder, two levels above this skill's folder:
 export TAO_SKILL_BANK_PATH=/path/to/nvidia-tao-toolkit
 
 # one-time: scaffold ~/.tao-kit/kit.env and check harness prerequisites
