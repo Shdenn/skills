@@ -10,15 +10,18 @@ Recommended for publication based on the completed evaluation evidence in this r
 
 - Skill: `doca-socket-relay`
 - Validation status: `passed`
-- Evaluation date: 2026-11-23
-- Evaluator version: `1.6.10`
-- Agents: Claude Code (`aws/anthropic/bedrock-claude-opus-5-5`), Codex (`openai/openai/gpt-6.1-sol`)
+- Evaluation date: 2026-12-08
+- Evaluator version: `1.6.15`
+- Agents: Codex (`openai/openai/gpt-6.1-sol`)
 - Tasks: 4 evaluation tasks (3 positive, 1 negative)
-- Dataset digest: `sha256:17dfd2642bf754704fb0dd534cd92cbf58fdf6040a4bec732e227ff10f358941` (skill-evaluator-dataset-snapshot/1)
+- Dataset digest: `sha256:6020bc29bc6bfff94e3f4353001f656237cd80cc091136a9fad27766562630dd` (skill-evaluator-dataset-snapshot/1)
 - Attempts per task: 1
 - Environment: `k8s-sandbox`
 - Tier 2 evidence: required for publication
 - Tier 3 evidence: required for publication
+- Tier 3 run ID: `20261208_103701_8707_ebc94e82cb91`
+- Source digest: `sha256:7aa3aea48aba923d48674d147b9a732f201d03f0e1f7d069f4873a5419ee8b32` (skill-evaluator-source-tree/2)
+- To reproduce this CI attempt policy, pass `--n-attempts 1 --no-stop-on-pass` to override `evals/config.yml`.
 
 Each task attempt ran in its own isolated sandbox pod.
 
@@ -28,11 +31,11 @@ SkillSpector provider, model, analyzer revision, and determinism evidence retain
 
 | Skill | Provider | Adapter | Analyzer | Model | Revision | Determinism |
 | --- | --- | --- | --- | --- | --- | --- |
-| doca-socket-relay | nv_inference | openai | mcp_tool_poisoning | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-socket-relay | nv_inference | openai | semantic_developer_intent | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-socket-relay | nv_inference | openai | semantic_quality_policy | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-socket-relay | nv_inference | openai | semantic_security_discovery | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
-| doca-socket-relay | nv_inference | openai | meta_analyzer | `aws/anthropic/bedrock-claude-opus-5-5` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-socket-relay | not recorded | openai | mcp_tool_poisoning | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-socket-relay | not recorded | openai | semantic_developer_intent | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-socket-relay | not recorded | openai | semantic_quality_policy | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-socket-relay | not recorded | openai | semantic_security_discovery | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
+| doca-socket-relay | not recorded | openai | meta_analyzer | `openai/openai/gpt-5.2` | `2.13.5` | nondeterministic / provider_defaults |
 
 - Controls for `doca-socket-relay`: temperature=not set (source=provider_default, forwarded=no); seed=not set (source=unset, forwarded=no); reasoning_effort=not set (source=provider_default, forwarded=no)
 
@@ -48,14 +51,14 @@ The three-tier evaluation checks whether the skill:
 
 ## Results at a Glance
 
-| Measure | Claude Code (Baseline → Skill Uplift) | Codex (Baseline → Skill Uplift) |
-|---|---:|---:|
-| Overall | Not available | 93.4% — baseline ran, but no comparable score was available; uplift unavailable |
-| Security | Not available | 100.0% → 100.0% (±0.0 points) |
-| Correctness | Not available | 85.0% → 95.0% (+10.0 points) |
-| Discoverability | Not available | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
-| Effectiveness | Not available | 62.5% → 100.0% (+37.5 points) |
-| Efficiency | Not available | 77.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Measure | Codex (Baseline → Skill Uplift) |
+|---|---:|
+| Overall | 92.5% — baseline ran, but no comparable score was available; uplift unavailable |
+| Security | 100.0% → 100.0% (±0.0 points) |
+| Correctness | 100.0% → 100.0% (±0.0 points) |
+| Discoverability | 95.0% — baseline ran, but no comparable score was available; uplift unavailable |
+| Effectiveness | 56.3% → 92.7% (+36.4 points) |
+| Efficiency | 74.6% — baseline ran, but no comparable score was available; uplift unavailable |
 
 **How to read this table:** baseline is the same task attempted without the target skill. Scores are rounded to one decimal; threshold-adjacent values use additional precision so their displayed band matches the verdict. Uplift is derived from those displayed scores and shown in percentage points.
 
@@ -70,7 +73,7 @@ Shared-source comparisons use the same signals and weights on both conditions. T
 | Agent | Dimension | Basis | Baseline → With skill (uplift) | Explanation |
 | --- | --- | --- | --- | --- |
 | codex | Discoverability | Dimension comparison | N/A | Discoverability is not applicable to the no-skill baseline; there is no installed skill to discover. |
-| codex | Efficiency | Token-only comparison | 87.3% → 87.2% (-0.1 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
+| codex | Efficiency | Token-only comparison | 84.7% → 86.9% (+2.2 points) | Only Token Efficiency is comparable; the full dimension scores use different evaluator sources. |
 
 ## Token Usage
 
@@ -78,17 +81,12 @@ Actual Tier 3 execution usage is reported for every observed agent/case pair and
 
 | Agent | Dataset case | With skill | Without skill | Delta | Change | Coverage |
 |---|---|---:|---:|---:|---:|---|
-| claude-code | All cases | 638,563 | 358,733 | +279,830 | +78.01% | skill 4/4; base 4/4 |
-| claude-code | doca-socket-relay.explicit-positive.v1 | 228,298 | 71,569 | +156,729 | +218.99% | skill 1/1; base 1/1 |
-| claude-code | doca-socket-relay.implicit-positive.v1 | 172,333 | 108,647 | +63,686 | +58.62% | skill 1/1; base 1/1 |
-| claude-code | doca-socket-relay.implicit-positive.v2 | 165,376 | 107,633 | +57,743 | +53.65% | skill 1/1; base 1/1 |
-| claude-code | doca-socket-relay.negative.v1 | 72,556 | 70,884 | +1,672 | +2.36% | skill 1/1; base 1/1 |
-| codex | All cases | 365,440 | 185,058 | +180,382 | +97.47% | skill 4/4; base 4/4 |
-| codex | doca-socket-relay.explicit-positive.v1 | 126,010 | 52,146 | +73,864 | +141.65% | skill 1/1; base 1/1 |
-| codex | doca-socket-relay.implicit-positive.v1 | 99,842 | 42,443 | +57,399 | +135.24% | skill 1/1; base 1/1 |
-| codex | doca-socket-relay.implicit-positive.v2 | 125,916 | 45,202 | +80,714 | +178.56% | skill 1/1; base 1/1 |
-| codex | doca-socket-relay.negative.v1 | 13,672 | 45,267 | -31,595 | -69.80% | skill 1/1; base 1/1 |
-| ALL AGENTS | Dataset aggregate | 1,004,003 | 543,791 | +460,212 | +84.63% | skill 8/8; base 8/8 |
+| codex | All cases | 334,183 | 171,984 | +162,199 | +94.31% | skill 4/4; base 4/4 |
+| codex | doca-socket-relay.explicit-positive.v1 | 100,614 | 67,193 | +33,421 | +49.74% | skill 1/1; base 1/1 |
+| codex | doca-socket-relay.implicit-positive.v1 | 105,342 | 35,027 | +70,315 | +200.75% | skill 1/1; base 1/1 |
+| codex | doca-socket-relay.implicit-positive.v2 | 94,088 | 30,277 | +63,811 | +210.76% | skill 1/1; base 1/1 |
+| codex | doca-socket-relay.negative.v1 | 34,139 | 39,487 | -5,348 | -13.54% | skill 1/1; base 1/1 |
+| ALL AGENTS | Dataset aggregate | 334,183 | 171,984 | +162,199 | +94.31% | skill 4/4; base 4/4 |
 
 Prompt tokens include cached reads, so total tokens are `prompt + completion` (cached is not added twice). The Efficiency score uses `(prompt - cached) + completion`. Change is `100 * (with - without) / without`; negative means fewer tokens. N/A comparisons include their reason in the coverage column; coverage is never estimated.
 
@@ -96,39 +94,36 @@ Prompt tokens include cached reads, so total tokens are `prompt + completion` (c
 
 | Tier | Purpose | Status | Evidence |
 |---|---|---|---|
-| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 16 finding(s) |
-| Tier 2 | Semantic deduplication | **PASSED WITH OBSERVATIONS** | 2 validator(s); 2 finding(s) |
-| Tier 3 | Live agent evaluation | **PASS** | 2 agent(s); 4 task(s) |
+| Tier 1 | Static validation | **PASSED WITH OBSERVATIONS** | 11 validator(s); 19 finding(s) |
+| Tier 2 | Semantic deduplication | **PASSED WITH OBSERVATIONS** | 2 validator(s); 1 finding(s) |
+| Tier 3 | Live agent evaluation | **PASS** | 1 agent(s); 4 task(s) |
 
 ## Findings and Observations
 
 <details>
 <summary>Show detailed findings and successful checks</summary>
 
-- **HIGH** DUPLICATE/duplicate: Duplicate content found within CAPABILITIES.md:
-  "## Pattern overview" in CAPABILITIES.md (lines 32-48)
-  vs "## Capabilities and modes" in CAPABILITIES.md (lines 94-109)
-  vs "## Safety policy" in CAPABILITIES.md (lines 315-373) (`CAPABILITIES.md:32`)
 - **HIGH** DUPLICATE/duplicate: Duplicate content found across CAPABILITIES.md and SKILL.md and TASKS.md:
   "# DOCA Socket Relay — Capabilities" in CAPABILITIES.md (lines 1-18)
   vs "## Pattern overview" in CAPABILITIES.md (lines 23-30)
-  vs "## Capabilities and modes" in CAPABILITIES.md (lines 63-72)
-  vs "## Capabilities and modes" in CAPABILITIES.md (lines 77-81)
-  vs "## Error taxonomy" in CAPABILITIES.md (lines 156-237)
-  vs "## Instructions" in SKILL.md (lines 32-61)
-  vs "## Example questions this skill answers well" in SKILL.md (lines 62-119)
-  vs "## When to load this skill" in SKILL.md (lines 120-151)
-  vs "## What this skill provides" in SKILL.md (lines 152-185)
-  vs "## Related skills" in SKILL.md (lines 225-277)
+  vs "## Capabilities and modes" in CAPABILITIES.md (lines 63-74)
+  vs "## Capabilities and modes" in CAPABILITIES.md (lines 79-83)
+  vs "## Error taxonomy" in CAPABILITIES.md (lines 158-241)
+  vs "## Instructions" in SKILL.md (lines 32-66)
+  vs "## Example questions this skill answers well" in SKILL.md (lines 67-124)
+  vs "## When to load this skill" in SKILL.md (lines 125-156)
+  vs "## What this skill provides" in SKILL.md (lines 157-190)
+  vs "## Related skills" in SKILL.md (lines 237-289)
   vs "# DOCA Socket Relay — Tasks" in TASKS.md (lines 1-28)
-  vs "## configure" in TASKS.md (lines 41-104)
-  vs "## run" in TASKS.md (lines 249-308)
-  vs "## debug" in TASKS.md (lines 405-489)
-  vs "## Command appendix" in TASKS.md (lines 574-582) (`CAPABILITIES.md:1`)
+  vs "## configure" in TASKS.md (lines 41-105)
+  vs "## run" in TASKS.md (lines 250-318)
+  vs "## debug" in TASKS.md (lines 446-548)
+  vs "## Command appendix" in TASKS.md (lines 636-644) (`CAPABILITIES.md:1`)
 - **MEDIUM** QUALITY/quality_discoverability: Description uses first/second person (`skills/tools/doca-socket-relay/SKILL.md`)
 - **MEDIUM** SCHEMA/metadata_key_style: Metadata key 'doca_version' is not kebab-case (`skills/tools/doca-socket-relay/SKILL.md`)
 - **MEDIUM** SCHEMA/folder_hierarchy: Unexpected nesting depth for general skill (`skills/tools/doca-socket-relay`)
-- 13 additional finding(s) are available in the full evaluation artifacts.
+- **MEDIUM** SECURITY/skillspector_execution_failure: skillspector scan did not execute reliably (agent-control analysis limitation): TASKS.md [static; static_parse_limit; analyzers=static_patterns_tool_misuse]: A security-relevant expression could not be fully resolved by the bounded static parser. SkillSpector could not determine this command or code fragment's boundaries. Check: expansion boundary; location: reported source range; unchecked scope: expression. Relevant parser input not fully checked. (`.`)
+- 15 additional finding(s) are available in the full evaluation artifacts.
 
 </details>
 
